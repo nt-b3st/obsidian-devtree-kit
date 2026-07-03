@@ -1,0 +1,33 @@
+# recovery.fstab pour obsidian (Redmi Note 14 Pro 4G)
+# Construit depuis fstab.mt6789 extrait du vendor_boot.img stock (OS2.0.213.0.VOFMIXM)
+# ATTENTION: certains chemins /dev/block/by-name/* apparaissent en double dans la
+# fstab source (ex: lk/lk2 vs lk1/bootloader2) car le fichier .in contient plusieurs
+# branches conditionnelles (préprocesseur C, macros storage-type). A vérifier sur le
+# device réel avec `ls -la /dev/block/by-name/` avant de figer ce fichier.
+
+# mount-point   fstype   device                                  flags
+
+/system         erofs    /dev/block/mapper/system                flags=slotselect;logical;first_stage_mount
+/vendor         erofs    /dev/block/mapper/vendor                flags=slotselect;logical;first_stage_mount
+/product        erofs    /dev/block/mapper/product               flags=slotselect;logical;first_stage_mount
+/system_ext     erofs    /dev/block/mapper/system_ext             flags=slotselect;logical;first_stage_mount
+
+/data           f2fs     /dev/block/by-name/userdata             flags=fileencryption=aes-256-xts:aes-256-cts:v2;fsverity;length=-16384
+/metadata       ext4     /dev/block/by-name/metadata             flags=display="Metadata"
+/cache          ext4     /dev/block/by-name/rescue               flags=display="Cache"
+
+/boot           emmc     /dev/block/by-name/boot                 flags=slotselect
+/dtbo           emmc     /dev/block/by-name/dtbo                 flags=slotselect
+/vbmeta         emmc     /dev/block/by-name/vbmeta               flags=slotselect
+/vbmeta_system  emmc     /dev/block/by-name/vbmeta_system        flags=slotselect
+/vbmeta_vendor  emmc     /dev/block/by-name/vbmeta_vendor        flags=slotselect
+
+/persist        ext4     /dev/block/by-name/persist              flags=display="Persist"
+/nvdata         ext4     /dev/block/by-name/nvdata               flags=display="NVData"
+/nvcfg          ext4     /dev/block/by-name/nvcfg                flags=display="NVConfig"
+
+/misc           emmc     /dev/block/by-name/misc
+
+# Stockage externe (à confirmer, repris du template yunluo)
+/external_sd    auto     /devices/platform/soc/11230000.mmc/mmc_host*  flags=display="MicroSD";storage;wipeingui;removable
+/usb-otg        auto     /devices/platform/soc/11201000.usb*           flags=display="USB-OTG";storage;wipeingui;removable
